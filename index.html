@@ -1,0 +1,1114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدخراتي</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#070d19">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d19;
+  --bg-glow-1:rgba(36,214,154,.12);
+  --bg-glow-2:rgba(77,148,255,.13);
+  --surface:#101a2d;
+  --surface-2:#16233b;
+  --input-bg:#0c1424;
+  --green:#24d69a;
+  --green-soft:rgba(36,214,154,.14);
+  --blue:#4d94ff;
+  --blue-soft:rgba(77,148,255,.15);
+  --amber:#ffbe4f;
+  --amber-soft:rgba(255,190,79,.15);
+  --red:#ff6577;
+  --red-soft:rgba(255,101,119,.15);
+  --text:#f5f8fc;
+  --muted:#95a6bd;
+  --border:rgba(148,175,212,.16);
+  --border-strong:rgba(148,175,212,.28);
+  --radius-xl:24px;
+  --radius-lg:18px;
+  --radius-md:12px;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Cairo',Arial,Tahoma,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 12% 6%, var(--bg-glow-1), transparent 40%),
+    radial-gradient(circle at 88% 10%, var(--bg-glow-2), transparent 44%),
+    var(--bg);
+  padding:16px 12px 92px;
+  line-height:1.5;
+}
+
+.nums{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+.container{max-width:460px;margin:0 auto}
+
+/* Lock Screen */
+.lock-screen{
+  position:fixed;inset:0;z-index:200;
+  background:radial-gradient(circle at 50% 15%, rgba(36,214,154,.15), transparent 45%), var(--bg);
+  display:none;align-items:center;justify-content:center;padding:20px;
+}
+.lock-screen.open{display:flex}
+.lock-card{
+  width:100%;max-width:380px;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-xl);
+  padding:24px;text-align:center;
+}
+.lock-icon{
+  width:56px;height:56px;margin:0 auto 12px;border-radius:18px;
+  display:grid;place-items:center;
+  background:var(--green-soft);color:var(--green);border:1px solid rgba(36,214,154,.3);
+}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:16px 0}
+.pin-dot{
+  width:14px;height:14px;border-radius:50%;
+  border:2px solid var(--muted);background:transparent;transition:.15s;
+}
+.pin-dot.filled{background:var(--green);border-color:var(--green)}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.key-btn{
+  padding:14px;border-radius:14px;font-size:18px;font-weight:800;
+  background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+}
+
+/* Top Bar */
+.topbar{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  padding:14px 16px;border-radius:var(--radius-lg);
+  background:var(--surface);border:1px solid var(--border);margin-bottom:14px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.wallet-badge{
+  width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;
+  background:var(--green-soft);color:var(--green);border:1px solid rgba(36,214,154,.28);
+}
+h1{margin:0;font-size:21px;font-weight:800}
+.subtitle{color:var(--muted);font-size:12px}
+.top-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{
+  width:36px;height:36px;padding:0;border-radius:11px;
+  display:grid;place-items:center;
+  background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+}
+
+/* Arc Gauge Card */
+.hero-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-xl);padding:18px 16px 16px;margin-bottom:14px;
+  text-align:center;
+}
+.hero-label{color:var(--muted);font-size:13px;font-weight:700}
+.gauge-wrap{position:relative;width:250px;height:142px;margin:6px auto 4px}
+.gauge-svg{width:100%;height:100%;overflow:visible}
+.gauge-center{
+  position:absolute;inset:auto 0 6px 0;
+  display:flex;flex-direction:column;align-items:center;
+}
+.gauge-amount{font-size:27px;font-weight:800;color:var(--green);line-height:1.15}
+.gauge-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.gauge-row{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12.5px;margin-top:6px;padding-top:10px;border-top:1px solid var(--border);
+}
+
+/* Two Stat Boxes */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat-box{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:14px;
+}
+.stat-head{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px;font-weight:700}
+.stat-num{font-size:22px;font-weight:800;margin-top:8px}
+
+/* Sections */
+.card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:16px;margin-bottom:14px;
+}
+.card-title{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:0 0 12px;font-size:16px;font-weight:800;
+}
+.title-left{display:flex;align-items:center;gap:8px}
+.card-desc{color:var(--muted);font-size:12.5px;margin:-6px 0 12px}
+
+.expense-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:10px 0;border-bottom:1px solid var(--border);font-size:14px;
+}
+.expense-row:last-child{border-bottom:0}
+.row-label{display:flex;align-items:center;gap:8px;color:var(--text)}
+.cap-bar{height:6px;background:rgba(148,175,212,.14);border-radius:999px;overflow:hidden;margin-top:6px}
+.cap-fill{height:100%;width:0;border-radius:999px;background:var(--green);transition:.25s}
+.cap-fill.warn{background:var(--amber)}
+.cap-fill.over{background:var(--red)}
+
+/* Forms & Buttons */
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+label{display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--muted)}
+input,select,textarea{
+  width:100%;padding:11px 12px;border-radius:var(--radius-md);
+  border:1px solid var(--border);background:var(--input-bg);
+  color:var(--text);font-family:inherit;font-size:14px;outline:none;
+}
+textarea{min-height:76px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+button{
+  font-family:inherit;border:0;border-radius:var(--radius-md);
+  padding:10px 14px;font-size:13px;font-weight:700;cursor:pointer;
+  color:#fff;background:var(--blue);display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn-green{background:#159b70}
+.btn-red{background:#b83246}
+.btn-ghost{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+.btn-sm{padding:7px 11px;font-size:12px;border-radius:10px}
+
+/* Lists & Smart Detector */
+.preview-box{
+  background:var(--input-bg);border:1px solid var(--border-strong);
+  border-radius:14px;padding:12px;margin:10px 0;font-size:13px;
+}
+.tx-item{
+  background:var(--input-bg);border:1px solid var(--border);
+  border-radius:14px;padding:12px;margin-bottom:8px;
+}
+.tx-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tx-sub{color:var(--muted);font-size:12px;margin-top:4px}
+.pill-tag{
+  display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;
+  font-size:11px;font-weight:700;
+}
+.tag-pending{background:var(--amber-soft);color:var(--amber)}
+.tag-deposit{background:var(--green-soft);color:var(--green)}
+.tag-expense{background:var(--red-soft);color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:18px;border:1px dashed var(--border);border-radius:12px;font-size:13px}
+
+/* Tabs & Bottom Nav */
+.tab-panel{display:none}
+.tab-panel.active{display:block}
+.bottom-nav{
+  position:fixed;bottom:0;left:0;right:0;z-index:90;
+  background:rgba(13,22,38,.95);backdrop-filter:blur(14px);
+  border-top:1px solid var(--border);
+  display:flex;justify-content:space-around;padding:8px 6px 10px;
+}
+.nav-btn{
+  background:transparent;color:var(--muted);flex-direction:column;gap:3px;
+  padding:6px 10px;font-size:11px;border-radius:12px;
+}
+.nav-btn.active{color:var(--green);background:var(--green-soft)}
+
+/* Modal & Toast */
+.modal-backdrop{
+  position:fixed;inset:0;background:rgba(3,7,15,.75);
+  display:none;align-items:center;justify-content:center;padding:16px;z-index:120;
+}
+.modal-backdrop.open{display:flex}
+.modal{
+  width:100%;max-width:410px;background:var(--surface-2);
+  border:1px solid var(--border-strong);border-radius:var(--radius-xl);padding:20px;
+}
+.toast{
+  position:fixed;bottom:76px;left:50%;transform:translateX(-50%) translateY(12px);
+  background:var(--surface-2);color:var(--text);border:1px solid var(--border-strong);
+  padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:700;
+  opacity:0;pointer-events:none;transition:.2s;z-index:150;white-space:nowrap;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- Lock Screen -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card">
+    <div class="lock-icon" id="lockIconSlot"></div>
+    <h2 style="margin:0;font-size:19px">قفل تطبيق مدخراتي</h2>
+    <div class="subtitle" id="lockSubtitle">أدخل رمز PIN المكون من 4 أرقام</div>
+    <div class="pin-dots" id="pinDots">
+      <span class="pin-dot"></span><span class="pin-dot"></span>
+      <span class="pin-dot"></span><span class="pin-dot"></span>
+    </div>
+    <div class="keypad" id="keypad"></div>
+    <div class="btn-row" style="margin-top:12px;justify-content:center">
+      <button class="btn-ghost btn-sm" id="bioLoginBtn" onclick="loginWithBiometric()" style="display:none"></button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="wallet-badge" id="headerWalletIcon"></div>
+      <div>
+        <h1 id="appTitle">مدخراتي</h1>
+        <div class="subtitle" id="headerSubtitle">إدارة ذكية للادخار والمصروفات</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" title="قفل التطبيق" onclick="lockAppNow()" id="lockNowBtn"></button>
+      <button class="icon-btn" title="استعادة الأرقام الافتراضية" onclick="restoreDefaultDemo()" id="resetDemoBtn"></button>
+    </div>
+  </header>
+
+  <!-- TAB 1: HOME -->
+  <section class="tab-panel active" id="tab-home">
+    <div class="hero-card">
+      <div class="hero-label" id="totalSavingsLabel">إجمالي مدخراتك</div>
+      <div class="gauge-wrap">
+        <svg class="gauge-svg" viewBox="0 0 260 145">
+          <defs>
+            <linearGradient id="arcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#24d69a"/>
+              <stop offset="100%" stop-color="#4d94ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M 24 126 A 106 106 0 0 1 236 126" fill="none" stroke="rgba(148,175,212,.16)" stroke-width="14" stroke-linecap="round"/>
+          <path id="gaugeArc" d="M 24 126 A 106 106 0 0 1 236 126" fill="none" stroke="url(#arcGrad)" stroke-width="14" stroke-linecap="round"/>
+          <circle id="gaugeKnob" cx="24" cy="126" r="8" fill="#24d69a" stroke="#070d19" stroke-width="3"/>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-amount nums" id="heroSavings">12,000 د.إ</div>
+          <div class="gauge-meta nums" id="heroPercent">65%</div>
+        </div>
+      </div>
+      <div class="gauge-row">
+        <span class="nums" id="heroGoalText">هدفك: 18,000 درهم</span>
+        <span class="nums" id="heroRemainingGoal" style="color:var(--green)">المتبقي: 6,000</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="stat-box">
+        <div class="stat-head"><span id="icSalary"></span><span>راتبك</span></div>
+        <div class="stat-num nums" id="statSalary">3,800</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-head"><span id="icMonthlySave"></span><span>ادخارك الشهري</span></div>
+        <div class="stat-num nums" id="statMonthlySave" style="color:var(--green)">1,000</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="title-left"><span id="icTrackExp"></span><span>متابعة المصروفات</span></div>
+        <button class="btn-ghost btn-sm" onclick="closeMonth()" id="closeMonthBtn"></button>
+      </div>
+      <div id="expenseBreakdownList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <div class="title-left"><span id="icPots"></span><span>صناديق الادخار</span></div>
+        <button class="btn-ghost btn-sm" onclick="addSavingsPot()" id="addPotBtn"></button>
+      </div>
+      <div id="savingsPotsList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: STATS -->
+  <section class="tab-panel" id="tab-stats">
+    <div class="card">
+      <div class="card-title"><div class="title-left"><span id="icSubStats"></span><span>تفصيل المصروفات الفرعية</span></div></div>
+      <div id="subCategoryStats"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><div class="title-left"><span id="icArchive"></span><span>أرشيف الأشهر</span></div></div>
+      <div id="monthsArchiveList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TRANSACTIONS & SMART SMS -->
+  <section class="tab-panel" id="tab-tx">
+    <div class="card">
+      <div class="card-title"><div class="title-left"><span id="icSms"></span><span>الكشف التلقائي لرسائل البنك</span></div></div>
+      <div class="card-desc">يلصق ويحلل المبلغ، نوع العملية، التاجر، والتصنيف (بنزين، بقالة، مشتريات، مطاعم، التزامات، ادخار).</div>
+      <div class="field">
+        <label for="smsInput"><span id="icSmsLbl"></span><span>نص رسالة البنك</span></label>
+        <textarea id="smsInput" oninput="analyzeSMS()" placeholder="مثال: Purchase of AED 145.00 at ADNOC Service Station..."></textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn-ghost btn-sm" onclick="pasteFromClipboard()" id="pasteBtn"></button>
+        <button class="btn-ghost btn-sm" onclick="cycleSampleSMS()" id="sampleBtn"></button>
+        <button class="btn-green btn-sm" onclick="addFromSMS()" id="addSmsBtn"></button>
+      </div>
+      <div class="preview-box" id="smsPreview">أدخل أو الصق رسالة بنكية لمعاينة التحليل التلقائي.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="title-left"><span id="icAddTx"></span><span>إضافة عملية يدوية</span></div></div>
+      <div class="field">
+        <label for="txType">نوع العملية</label>
+        <select id="txType">
+          <option value="expense">مصروف</option>
+          <option value="deposit">إيداع / ادخار</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="txAmount">المبلغ (درهم)</label>
+        <input id="txAmount" class="nums" type="number" min="0.01" step="0.01" placeholder="150">
+      </div>
+      <div class="field">
+        <label for="txBucket">البند الرئيسي</label>
+        <select id="txBucket">
+          <option value="commitments">الالتزامات</option>
+          <option value="fuel">البنزين</option>
+          <option value="other">مصاريف أخرى</option>
+          <option value="savings">إجمالي المدخرات</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="txSubCat">التصنيف الفرعي / التاجر</label>
+        <input id="txSubCat" type="text" placeholder="مثال: بقالة، مشتريات، مطاعم، Carrefour">
+      </div>
+      <div class="field">
+        <label for="txNote">ملاحظة</label>
+        <input id="txNote" type="text" placeholder="تفاصيل إضافية">
+      </div>
+      <button class="btn-green" style="width:100%" onclick="addManualTx()" id="saveTxBtn"></button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="title-left"><span id="icPending"></span><span>بانتظار المراجعة</span></div></div>
+      <div id="pendingTxList"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="title-left"><span id="icHistory"></span><span>سجل العمليات المعتمدة</span></div></div>
+      <div class="field">
+        <input id="searchTx" type="text" oninput="render()" placeholder="ابحث بالتصنيف أو الملاحظة...">
+      </div>
+      <div class="btn-row" style="margin-bottom:10px">
+        <button class="btn-ghost btn-sm" onclick="exportCSV()" id="csvBtn"></button>
+        <button class="btn-ghost btn-sm" onclick="exportJSON()" id="jsonBtn"></button>
+      </div>
+      <div id="approvedTxList"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: SETTINGS & SECURITY -->
+  <section class="tab-panel" id="tab-settings">
+    <div class="card">
+      <div class="card-title"><div class="title-left"><span id="icBudgetSet"></span><span>الميزانية والأهداف</span></div></div>
+      <div class="field"><label>هدف الادخار الكلي (درهم)</label><input id="setGoal" class="nums" type="number" min="1"></div>
+      <div class="field"><label>الراتب الشهري (درهم)</label><input id="setSalary" class="nums" type="number" min="0"></div>
+      <div class="field"><label>الادخار الشهري المستهدف (درهم)</label><input id="setMonthlySave" class="nums" type="number" min="0"></div>
+      <div class="field"><label>الالتزامات الشهرية (درهم)</label><input id="setCommitments" class="nums" type="number" min="0"></div>
+      <div class="field"><label>البنزين الشهري (درهم)</label><input id="setFuel" class="nums" type="number" min="0"></div>
+      <div class="field"><label>مصاريف أخرى شهرية (درهم)</label><input id="setOther" class="nums" type="number" min="0"></div>
+      <div class="field"><label>سقف تنبيه البنزين (درهم)</label><input id="setCapFuel" class="nums" type="number" min="0"></div>
+      <div class="field"><label>سقف تنبيه المصاريف الأخرى (درهم)</label><input id="setCapOther" class="nums" type="number" min="0"></div>
+      <button class="btn-green" style="width:100%" onclick="saveSettings()" id="saveSettingsBtn"></button>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><div class="title-left"><span id="icSecurity"></span><span>الأمان (PIN وبصمة الإصبع)</span></div></div>
+      <div class="field">
+        <label>رمز PIN جديد (4 أرقام - اتركه فارغاً لإلغاء القفل)</label>
+        <input id="setPin" class="nums" type="password" maxlength="4" inputmode="numeric" placeholder="1234">
+      </div>
+      <div class="btn-row">
+        <button onclick="savePinSetting()" id="savePinBtn"></button>
+        <button class="btn-ghost" onclick="enrollBiometric()" id="enrollBioBtn"></button>
+      </div>
+      <div class="tx-sub" id="bioStatusText" style="margin-top:8px"></div>
+    </div>
+  </section>
+</div>
+
+<!-- Edit Pending Modal -->
+<div class="modal-backdrop" id="editModal" onclick="if(event.target===this)closeEditModal()">
+  <div class="modal">
+    <h3 style="margin:0 0 12px">تعديل العملية المعلقة</h3>
+    <input type="hidden" id="editId">
+    <div class="field"><label>النوع</label><select id="editType"><option value="expense">مصروف</option><option value="deposit">إيداع / ادخار</option></select></div>
+    <div class="field"><label>المبلغ</label><input id="editAmount" class="nums" type="number" step="0.01" min="0.01"></div>
+    <div class="field"><label>البند</label><select id="editBucket"><option value="commitments">الالتزامات</option><option value="fuel">البنزين</option><option value="other">مصاريف أخرى</option><option value="savings">إجمالي المدخرات</option></select></div>
+    <div class="field"><label>التصنيف الفرعي / التاجر</label><input id="editSubCat" type="text"></div>
+    <div class="field"><label>الملاحظة</label><input id="editNote" type="text"></div>
+    <div class="btn-row">
+      <button class="btn-green" onclick="saveEditTx()">حفظ</button>
+      <button class="btn-ghost" onclick="closeEditModal()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+  <button class="nav-btn active" data-tab="home" onclick="switchTab('home')"><span id="navIcHome"></span><span>الرئيسية</span></button>
+  <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')"><span id="navIcStats"></span><span>الإحصائيات</span></button>
+  <button class="nav-btn" data-tab="tx" onclick="switchTab('tx')"><span id="navIcTx"></span><span>العمليات</span></button>
+  <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')"><span id="navIcSet"></span><span>الإعدادات</span></button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ICONS = {
+  wallet: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M15 12h6v4h-6a2 2 0 0 1 0-4Z"/><circle cx="16" cy="14" r="1"/></svg>',
+  lock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  reset: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+  finger: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2c0 .47 0 1.17-.02 2"/></svg>',
+  cash: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/></svg>',
+  target: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
+  list: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>',
+  sms: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',
+  clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  chart: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>',
+  home: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+  gear: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>'
+};
+
+const STORE_KEY = "madkharati_full_state_v1";
+const DEFAULT_STATE = {
+  goal: 18000,
+  salary: 3800,
+  monthlySave: 1000,
+  commitments: 1650,
+  fuel: 350,
+  other: 800,
+  capFuel: 500,
+  capOther: 1000,
+  pin: "",
+  bioCredId: "",
+  pots: [
+    { id: 1, name: "صندوق الطوارئ", target: 8000, saved: 6000 },
+    { id: 2, name: "هدف الادخار الكلي", target: 18000, saved: 12000 }
+  ],
+  merchantRules: {},
+  archive: [],
+  transactions: []
+};
+
+function toEnglishDigits(str){
+  const map = {
+    "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9",
+    "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"
+  };
+  return String(str).replace(/[٠-٩۰-۹]/g, ch => map[ch] || ch);
+}
+
+function fmtNum(n){
+  return Number(n || 0).toLocaleString("en-US", { maximumFractionDigits: 2 });
+}
+
+let state = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+if(!state) state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+function saveState(){
+  localStorage.setItem(STORE_KEY, JSON.stringify(state));
+  render();
+}
+
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window._t);
+  window._t = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+function mountIcons(){
+  document.getElementById("headerWalletIcon").innerHTML = ICONS.wallet;
+  document.getElementById("lockIconSlot").innerHTML = ICONS.lock;
+  document.getElementById("lockNowBtn").innerHTML = ICONS.lock;
+  document.getElementById("resetDemoBtn").innerHTML = ICONS.reset;
+  document.getElementById("bioLoginBtn").innerHTML = ICONS.finger + " دخول بالبصمة";
+  document.getElementById("icSalary").innerHTML = ICONS.cash;
+  document.getElementById("icMonthlySave").innerHTML = ICONS.target;
+  document.getElementById("icTrackExp").innerHTML = ICONS.list;
+  document.getElementById("closeMonthBtn").innerHTML = ICONS.reset + " إغلاق الشهر";
+  document.getElementById("icPots").innerHTML = ICONS.wallet;
+  document.getElementById("addPotBtn").innerHTML = ICONS.plus + " صندوق";
+  document.getElementById("icSubStats").innerHTML = ICONS.chart;
+  document.getElementById("icArchive").innerHTML = ICONS.clock;
+  document.getElementById("icSms").innerHTML = ICONS.sms;
+  document.getElementById("icSmsLbl").innerHTML = ICONS.sms;
+  document.getElementById("pasteBtn").innerHTML = ICONS.list + " لصق";
+  document.getElementById("sampleBtn").innerHTML = ICONS.reset + " مثال";
+  document.getElementById("addSmsBtn").innerHTML = ICONS.plus + " إضافة";
+  document.getElementById("icAddTx").innerHTML = ICONS.plus;
+  document.getElementById("saveTxBtn").innerHTML = ICONS.plus + " إضافة للمراجعة";
+  document.getElementById("icPending").innerHTML = ICONS.clock;
+  document.getElementById("icHistory").innerHTML = ICONS.list;
+  document.getElementById("csvBtn").innerHTML = ICONS.chart + " CSV";
+  document.getElementById("jsonBtn").innerHTML = ICONS.wallet + " JSON";
+  document.getElementById("icBudgetSet").innerHTML = ICONS.gear;
+  document.getElementById("saveSettingsBtn").innerHTML = ICONS.plus + " حفظ الإعدادات";
+  document.getElementById("icSecurity").innerHTML = ICONS.lock;
+  document.getElementById("savePinBtn").innerHTML = ICONS.lock + " حفظ PIN";
+  document.getElementById("enrollBioBtn").innerHTML = ICONS.finger + " تفعيل البصمة";
+  document.getElementById("navIcHome").innerHTML = ICONS.home;
+  document.getElementById("navIcStats").innerHTML = ICONS.chart;
+  document.getElementById("navIcTx").innerHTML = ICONS.list;
+  document.getElementById("navIcSet").innerHTML = ICONS.gear;
+}
+
+/* PIN & Biometric Lock */
+let enteredPin = "";
+function initLockUI(){
+  const kp = document.getElementById("keypad");
+  const keys = ["1","2","3","4","5","6","7","8","9","مسح","0","←"];
+  kp.innerHTML = keys.map(k => `<button class="key-btn nums" onclick="pressKey('${k}')">${k}</button>`).join("");
+  document.getElementById("bioLoginBtn").style.display = state.bioCredId ? "inline-flex" : "none";
+  document.getElementById("bioStatusText").textContent = state.bioCredId ? "بصمة الإصبع مفعّلة على هذا الجهاز." : "بصمة الإصبع غير مفعّلة بعد.";
+  if(state.pin || state.bioCredId){
+    document.getElementById("lockScreen").classList.add("open");
+  }
+}
+
+function lockAppNow(){
+  if(!state.pin && !state.bioCredId){
+    toast("فعّل PIN أو البصمة من الإعدادات أولاً");
+    return;
+  }
+  enteredPin = "";
+  updateDots();
+  document.getElementById("lockScreen").classList.add("open");
+}
+
+function pressKey(k){
+  if(k === "مسح") enteredPin = "";
+  else if(k === "←") enteredPin = enteredPin.slice(0, -1);
+  else if(enteredPin.length < 4) enteredPin += k;
+  updateDots();
+  if(enteredPin.length === 4){
+    if(state.pin && enteredPin === state.pin){
+      enteredPin = "";
+      updateDots();
+      document.getElementById("lockScreen").classList.remove("open");
+      toast("تم تسجيل الدخول");
+    } else {
+      toast("رمز PIN غير صحيح");
+      enteredPin = "";
+      updateDots();
+    }
+  }
+}
+
+function updateDots(){
+  const dots = document.querySelectorAll("#pinDots .pin-dot");
+  dots.forEach((d, i) => d.classList.toggle("filled", i < enteredPin.length));
+}
+
+function savePinSetting(){
+  const p = toEnglishDigits(document.getElementById("setPin").value.trim());
+  if(p && !/^\d{4}$/.test(p)){
+    toast("أدخل 4 أرقام صحيحة");
+    return;
+  }
+  state.pin = p;
+  document.getElementById("setPin").value = "";
+  saveState();
+  toast(p ? "تم حفظ رمز PIN" : "تم إلغاء قفل PIN");
+}
+
+async function enrollBiometric(){
+  if(!window.PublicKeyCredential){
+    toast("الجهاز أو المتصفح لا يدعم WebAuthn للبصمة");
+    return;
+  }
+  try{
+    const challenge = new Uint8Array(16);
+    crypto.getRandomValues(challenge);
+    const userId = new Uint8Array(16);
+    crypto.getRandomValues(userId);
+    const cred = await navigator.credentials.create({
+      publicKey: {
+        challenge,
+        rp: { name: "مدخراتي" },
+        user: { id: userId, name: "madkharati-user", displayName: "حسابي الشخصي" },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
+        timeout: 60000
+      }
+    });
+    if(cred){
+      const raw = Array.from(new Uint8Array(cred.rawId)).map(b => b.toString(16).padStart(2,"0")).join("");
+      state.bioCredId = raw;
+      saveState();
+      toast("تم تفعيل الدخول بالبصمة");
+    }
+  } catch(e){
+    toast("تعذر تفعيل البصمة في هذا الوضع");
+  }
+}
+
+async function loginWithBiometric(){
+  if(!state.bioCredId || !window.PublicKeyCredential) return;
+  try{
+    const challenge = new Uint8Array(16);
+    crypto.getRandomValues(challenge);
+    const bytes = new Uint8Array(state.bioCredId.match(/.{1,2}/g).map(h => parseInt(h, 16)));
+    const assertion = await navigator.credentials.get({
+      publicKey: {
+        challenge,
+        allowCredentials: [{ type: "public-key", id: bytes, transports: ["internal"] }],
+        userVerification: "required",
+        timeout: 60000
+      }
+    });
+    if(assertion){
+      document.getElementById("lockScreen").classList.remove("open");
+      toast("تم الدخول بالبصمة");
+    }
+  } catch(e){
+    toast("فشل التحقق بالبصمة، استخدم PIN");
+  }
+}
+
+/* Gauge Animation */
+function animateGauge(percent){
+  const clamped = Math.min(100, Math.max(0, percent));
+  const arc = document.getElementById("gaugeArc");
+  const knob = document.getElementById("gaugeKnob");
+  const totalLen = arc.getTotalLength();
+  const targetOffset = totalLen * (1 - clamped / 100);
+  arc.style.strokeDasharray = totalLen;
+  arc.style.strokeDashoffset = totalLen;
+  requestAnimationFrame(() => {
+    arc.style.transition = "stroke-dashoffset .85s cubic-bezier(.22,1,.36,1)";
+    arc.style.strokeDashoffset = targetOffset;
+  });
+  const angleRad = Math.PI * (1 - clamped / 100);
+  const cx = 130, cy = 126, r = 106;
+  const kx = cx + r * Math.cos(angleRad);
+  const ky = cy - r * Math.sin(angleRad);
+  knob.setAttribute("cx", kx.toFixed(1));
+  knob.setAttribute("cy", ky.toFixed(1));
+}
+
+function animateCounter(el, target){
+  const start = Number(el.dataset.val || 0);
+  const end = Number(target || 0);
+  const dur = 500;
+  const t0 = performance.now();
+  function step(now){
+    const p = Math.min(1, (now - t0) / dur);
+    const val = start + (end - start) * (1 - Math.pow(1 - p, 3));
+    el.textContent = fmtNum(Math.round(val)) + " د.إ";
+    if(p < 1) requestAnimationFrame(step);
+    else { el.dataset.val = end; el.textContent = fmtNum(end) + " د.إ"; }
+  }
+  requestAnimationFrame(step);
+}
+
+/* Smart Bank SMS Detector */
+const SAMPLES = [
+  "Purchase of AED 120.50 at ADNOC Distribution on 11/12/2026.",
+  "Txn of AED 215.00 at Carrefour Hypermarket using card ending 4821.",
+  "تم خصم 95.00 درهم لدى مطعم وكافيه بيت الشاورما.",
+  "Deposit of AED 1,000.00 to iSave Savings Account received."
+];
+let sampleIdx = 0;
+function cycleSampleSMS(){
+  document.getElementById("smsInput").value = SAMPLES[sampleIdx % SAMPLES.length];
+  sampleIdx++;
+  analyzeSMS();
+}
+
+async function pasteFromClipboard(){
+  try{
+    const txt = await navigator.clipboard.readText();
+    if(txt){
+      document.getElementById("smsInput").value = txt;
+      analyzeSMS();
+      toast("تم لصق الرسالة");
+    }
+  } catch {
+    toast("الصق الرسالة يدوياً في الحقل");
+  }
+}
+
+function parseBankSMS(raw){
+  const clean = toEnglishDigits(raw || "").trim();
+  if(!clean) return null;
+  const amtMatch = clean.match(/(?:aed|د\.إ|درهم|sar|ر\.س|usd|\$)?\s*([0-9]+(?:,[0-9]{3})*(?:\.[0-9]{1,2})?)/i);
+  const amount = amtMatch ? Number(amtMatch[1].replace(/,/g, "")) : 0;
+  const isDeposit = /(deposit|credited|salary|إيداع|راتب|ادخار|isave)/i.test(clean);
+  const type = isDeposit ? "deposit" : "expense";
+
+  let merchant = "جهة غير محددة";
+  const atMatch = clean.match(/at\s+([A-Za-z0-9\s\-&.'']+?)(?:\s+on|\s+using|\s+card|\.|,|$)/i);
+  const arMatch = clean.match(/(?:لدى|في|من)\s+([^
+.،]+)/i);
+  if(atMatch) merchant = atMatch[1].trim();
+  else if(arMatch) merchant = arMatch[1].trim();
+
+  let bucket = isDeposit ? "savings" : "other";
+  let subCat = isDeposit ? "ادخار / إيداع" : "مشتريات";
+
+  const mKey = merchant.toLowerCase();
+  if(state.merchantRules[mKey]){
+    bucket = state.merchantRules[mKey].bucket;
+    subCat = state.merchantRules[mKey].subCat;
+  } else if(isDeposit){
+    bucket = "savings";
+    subCat = /salary|راتب/i.test(clean) ? "راتب" : "ادخار";
+  } else if(/adnoc|enoc|eppco|emarat|fuel|petrol|بنزين|محطة/i.test(clean)){
+    bucket = "fuel";
+    subCat = "بنزين";
+  } else if(/dewa|sewa|etisalat|e&|du|salik|rta|bill|loan|إيجار|قسط|فاتورة/i.test(clean)){
+    bucket = "commitments";
+    subCat = "التزامات";
+  } else if(/carrefour|lulu|spinneys|nesto|coop|viva|grocery|بقالة|جمعية|سوبرماركت/i.test(clean)){
+    bucket = "other";
+    subCat = "بقالة وسوبرماركت";
+  } else if(/talabat|deliveroo|starbucks|cafe|coffee|restaurant|مطعم|كافيه|قهوة/i.test(clean)){
+    bucket = "other";
+    subCat = "مطاعم وكافيهات";
+  } else if(/pharmacy|clinic|hospital|صيدلية|عيادة|مستشفى/i.test(clean)){
+    bucket = "other";
+    subCat = "صحة وصيدلية";
+  } else if(/amazon|noon|namshi|shein|mall|store|متجر|مول|مشتريات/i.test(clean)){
+    bucket = "other";
+    subCat = "مشتريات وتسوق";
+  }
+
+  return { amount, type, bucket, subCat, merchant };
+}
+
+function analyzeSMS(){
+  const txt = document.getElementById("smsInput").value;
+  const res = parseBankSMS(txt);
+  const box = document.getElementById("smsPreview");
+  if(!res || !res.amount){
+    box.textContent = "أدخل أو الصق رسالة بنكية تحتوي على مبلغ لمعاينة التحليل التلقائي.";
+    return;
+  }
+  box.innerHTML = `النوع: <strong>${res.type === "deposit" ? "إيداع" : "مصروف"}</strong> • المبلغ: <strong class="nums">${fmtNum(res.amount)} د.إ</strong><br>التاجر: <strong>${esc(res.merchant)}</strong> • التصنيف: <strong>${esc(res.subCat)}</strong> (${bucketLabel(res.bucket)})`;
+}
+
+function addFromSMS(){
+  const txt = document.getElementById("smsInput").value.trim();
+  const res = parseBankSMS(txt);
+  if(!res || !res.amount){ toast("لم يتم العثور على مبلغ صحيح في الرسالة"); return; }
+  state.transactions.unshift({
+    id: Date.now(),
+    type: res.type,
+    amount: res.amount,
+    bucket: res.bucket,
+    subCat: res.subCat,
+    merchant: res.merchant,
+    note: txt.slice(0, 80),
+    date: new Date().toLocaleDateString("en-GB"),
+    status: "pending"
+  });
+  document.getElementById("smsInput").value = "";
+  analyzeSMS();
+  saveState();
+  toast("أضيفت إلى قائمة المراجعة");
+}
+
+/* Manual Transactions & Review */
+function addManualTx(){
+  const amount = Number(toEnglishDigits(document.getElementById("txAmount").value));
+  if(!amount || amount <= 0){ toast("أدخل مبلغاً صحيحاً"); return; }
+  const type = document.getElementById("txType").value;
+  const bucket = document.getElementById("txBucket").value;
+  const subCat = document.getElementById("txSubCat").value.trim() || bucketLabel(bucket);
+  const note = document.getElementById("txNote").value.trim() || "عملية يدوية";
+  state.transactions.unshift({
+    id: Date.now(), type, amount, bucket, subCat, merchant: "", note,
+    date: new Date().toLocaleDateString("en-GB"), status: "pending"
+  });
+  document.getElementById("txAmount").value = "";
+  document.getElementById("txSubCat").value = "";
+  document.getElementById("txNote").value = "";
+  saveState();
+  toast("تمت الإضافة للمراجعة");
+}
+
+function openEditModal(id){
+  const t = state.transactions.find(x => x.id === id);
+  if(!t) return;
+  document.getElementById("editId").value = t.id;
+  document.getElementById("editType").value = t.type;
+  document.getElementById("editAmount").value = t.amount;
+  document.getElementById("editBucket").value = t.bucket;
+  document.getElementById("editSubCat").value = t.subCat || "";
+  document.getElementById("editNote").value = t.note || "";
+  document.getElementById("editModal").classList.add("open");
+}
+
+function closeEditModal(){ document.getElementById("editModal").classList.remove("open"); }
+
+function saveEditTx(){
+  const id = Number(document.getElementById("editId").value);
+  const t = state.transactions.find(x => x.id === id);
+  if(!t) return;
+  const amount = Number(toEnglishDigits(document.getElementById("editAmount").value));
+  if(!amount || amount <= 0){ toast("المبلغ غير صحيح"); return; }
+  t.type = document.getElementById("editType").value;
+  t.amount = amount;
+  t.bucket = document.getElementById("editBucket").value;
+  t.subCat = document.getElementById("editSubCat").value.trim() || bucketLabel(t.bucket);
+  t.note = document.getElementById("editNote").value.trim() || "بدون ملاحظة";
+  if(t.merchant){
+    state.merchantRules[t.merchant.toLowerCase()] = { bucket: t.bucket, subCat: t.subCat };
+  }
+  closeEditModal();
+  saveState();
+  toast("تم التعديل وحفظ قاعدة التاجر");
+}
+
+function approveTx(id){
+  const t = state.transactions.find(x => x.id === id);
+  if(!t) return;
+  t.status = "approved";
+  if(t.type === "deposit" && t.bucket === "savings"){
+    if(state.pots[0]) state.pots[0].saved += t.amount;
+  }
+  saveState();
+  toast("تم اعتماد العملية");
+}
+
+function deleteTx(id){
+  state.transactions = state.transactions.filter(x => x.id !== id);
+  saveState();
+  toast("تم الحذف");
+}
+
+/* Pots & Monthly Close */
+function addSavingsPot(){
+  const name = prompt("اسم صندوق الادخار:");
+  if(!name || !name.trim()) return;
+  const target = Number(toEnglishDigits(prompt("الهدف المطلوب (درهم):", "5000") || "0"));
+  if(!target || target <= 0){ toast("هدف غير صحيح"); return; }
+  state.pots.push({ id: Date.now(), name: name.trim(), target, saved: 0 });
+  saveState();
+  toast("تم إنشاء الصندوق");
+}
+
+function depositPot(id){
+  const p = state.pots.find(x => x.id === id);
+  if(!p) return;
+  const amt = Number(toEnglishDigits(prompt("مبلغ الإيداع للصندوق (درهم):", "500") || "0"));
+  if(!amt || amt <= 0) return;
+  p.saved += amt;
+  state.transactions.unshift({
+    id: Date.now(), type: "deposit", amount: amt, bucket: "savings",
+    subCat: p.name, merchant: "", note: "إيداع في صندوق " + p.name,
+    date: new Date().toLocaleDateString("en-GB"), status: "approved"
+  });
+  saveState();
+  toast("تم الإيداع في الصندوق");
+}
+
+function closeMonth(){
+  const approved = state.transactions.filter(t => t.status === "approved");
+  const totalExp = approved.filter(t => t.type === "expense").reduce((s, t) => s + t.amount, 0);
+  const totalDep = approved.filter(t => t.type === "deposit").reduce((s, t) => s + t.amount, 0);
+  state.archive.unshift({
+    month: new Date().toLocaleDateString("en-GB", { month: "short", year: "numeric" }),
+    deposits: totalDep,
+    expenses: totalExp,
+    monthlyTarget: state.monthlySave
+  });
+  state.transactions = state.transactions.filter(t => t.status === "pending");
+  saveState();
+  toast("تم إغلاق الشهر وترحيله للأرشيف");
+}
+
+function saveSettings(){
+  state.goal = Math.max(1, Number(toEnglishDigits(document.getElementById("setGoal").value)) || 18000);
+  state.salary = Math.max(0, Number(toEnglishDigits(document.getElementById("setSalary").value)) || 0);
+  state.monthlySave = Math.max(0, Number(toEnglishDigits(document.getElementById("setMonthlySave").value)) || 0);
+  state.commitments = Math.max(0, Number(toEnglishDigits(document.getElementById("setCommitments").value)) || 0);
+  state.fuel = Math.max(0, Number(toEnglishDigits(document.getElementById("setFuel").value)) || 0);
+  state.other = Math.max(0, Number(toEnglishDigits(document.getElementById("setOther").value)) || 0);
+  state.capFuel = Math.max(0, Number(toEnglishDigits(document.getElementById("setCapFuel").value)) || 500);
+  state.capOther = Math.max(0, Number(toEnglishDigits(document.getElementById("setCapOther").value)) || 1000);
+  saveState();
+  toast("تم حفظ الإعدادات");
+}
+
+function restoreDefaultDemo(){
+  const pin = state.pin;
+  const bio = state.bioCredId;
+  state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  state.pin = pin;
+  state.bioCredId = bio;
+  saveState();
+  toast("تمت استعادة البيانات الافتراضية");
+}
+
+function bucketLabel(b){
+  return { commitments: "الالتزامات", fuel: "البنزين", other: "مصاريف أخرى", savings: "إجمالي المدخرات" }[b] || "مصاريف أخرى";
+}
+
+function esc(v){
+  return String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function switchTab(name){
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + name).classList.add("active");
+  document.querySelector(`.nav-btn[data-tab="${name}"]`).classList.add("active");
+  if(name === "home") render();
+}
+
+function exportJSON(){
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "madkharati-backup.json"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportCSV(){
+  const rows = [["ID","Date","Type","Amount","Bucket","SubCategory","Note","Status"]];
+  state.transactions.forEach(t => rows.push([t.id, t.date, t.type, t.amount, t.bucket, t.subCat, t.note, t.status]));
+  const csv = rows.map(r => r.map(x => `"${String(x || "").replace(/"/g,'""')}"`).join(",")).join("
+");
+  const blob = new Blob(["﻿" + csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "madkharati-transactions.csv"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function render(){
+  const approved = state.transactions.filter(t => t.status === "approved");
+  const pending = state.transactions.filter(t => t.status === "pending");
+
+  const extraSavings = approved.filter(t => t.type === "deposit" && t.bucket === "savings").reduce((s, t) => s + t.amount, 0);
+  const potsTotal = state.pots.reduce((s, p) => s + Number(p.saved || 0), 0);
+  const baseSavings = 12000 + extraSavings + Math.max(0, potsTotal - 18000);
+  const pct = Math.min(100, Math.max(0, Math.round((baseSavings / (state.goal || 18000)) * 100)));
+  const remGoal = Math.max(0, (state.goal || 18000) - baseSavings);
+
+  animateCounter(document.getElementById("heroSavings"), baseSavings);
+  document.getElementById("heroPercent").textContent = pct + "%";
+  document.getElementById("heroGoalText").textContent = "هدفك: " + fmtNum(state.goal) + " درهم";
+  document.getElementById("heroRemainingGoal").textContent = "المتبقي: " + fmtNum(remGoal);
+  animateGauge(pct);
+
+  document.getElementById("statSalary").textContent = fmtNum(state.salary);
+  document.getElementById("statMonthlySave").textContent = fmtNum(state.monthlySave);
+
+  const addComm = approved.filter(t => t.type === "expense" && t.bucket === "commitments").reduce((s, t) => s + t.amount, 0);
+  const addFuel = approved.filter(t => t.type === "expense" && t.bucket === "fuel").reduce((s, t) => s + t.amount, 0);
+  const addOther = approved.filter(t => t.type === "expense" && t.bucket === "other").reduce((s, t) => s + t.amount, 0);
+
+  const cVal = state.commitments + addComm;
+  const fVal = state.fuel + addFuel;
+  const oVal = state.other + addOther;
+
+  const fPct = state.capFuel > 0 ? Math.min(100, Math.round((fVal / state.capFuel) * 100)) : 0;
+  const oPct = state.capOther > 0 ? Math.min(100, Math.round((oVal / state.capOther) * 100)) : 0;
+
+  document.getElementById("expenseBreakdownList").innerHTML = `
+    <div class="expense-row">
+      <span class="row-label">${ICONS.list} الالتزامات</span>
+      <strong class="nums">${fmtNum(cVal)} درهم</strong>
+    </div>
+    <div class="expense-row" style="flex-direction:column;align-items:stretch">
+      <div style="display:flex;justify-content:space-between">
+        <span class="row-label">${ICONS.cash} البنزين</span>
+        <strong class="nums">${fmtNum(fVal)} درهم</strong>
+      </div>
+      <div class="cap-bar"><div class="cap-fill ${fPct>=100?'over':fPct>=80?'warn':''}" style="width:${fPct}%"></div></div>
+    </div>
+    <div class="expense-row" style="flex-direction:column;align-items:stretch">
+      <div style="display:flex;justify-content:space-between">
+        <span class="row-label">${ICONS.wallet} مصاريف أخرى</span>
+        <strong class="nums">${fmtNum(oVal)} درهم</strong>
+      </div>
+      <div class="cap-bar"><div class="cap-fill ${oPct>=100?'over':oPct>=80?'warn':''}" style="width:${oPct}%"></div></div>
+    </div>
+  `;
+
+  document.getElementById("savingsPotsList").innerHTML = state.pots.map(p => {
+    const pp = p.target > 0 ? Math.min(100, Math.round((p.saved / p.target) * 100)) : 0;
+    return `<div class="tx-item">
+      <div class="tx-top"><strong>${esc(p.name)}</strong><strong class="nums" style="color:var(--green)">${fmtNum(p.saved)} / ${fmtNum(p.target)}</strong></div>
+      <div class="cap-bar"><div class="cap-fill" style="width:${pp}%"></div></div>
+      <div class="btn-row" style="margin-top:8px"><button class="btn-green btn-sm" onclick="depositPot(${p.id})">+ إيداع</button></div>
+    </div>`;
+  }).join("");
+
+  const subMap = {};
+  approved.filter(t => t.type === "expense").forEach(t => {
+    const k = t.subCat || "مصاريف أخرى";
+    subMap[k] = (subMap[k] || 0) + t.amount;
+  });
+  const subKeys = Object.keys(subMap);
+  document.getElementById("subCategoryStats").innerHTML = subKeys.length
+    ? subKeys.map(k => `<div class="expense-row"><span>${esc(k)}</span><strong class="nums" style="color:var(--red)">${fmtNum(subMap[k])} درهم</strong></div>`).join("")
+    : `<div class="empty">لا توجد مصروفات فرعية معتمدة بعد</div>`;
+
+  document.getElementById("monthsArchiveList").innerHTML = state.archive.length
+    ? state.archive.map(a => `<div class="tx-item"><div class="tx-top"><strong>${esc(a.month)}</strong><span class="nums" style="color:var(--green)">إيداع: ${fmtNum(a.deposits)}</span></div><div class="tx-sub nums">مصروفات معتمدة: ${fmtNum(a.expenses)} درهم</div></div>`).join("")
+    : `<div class="empty">لم يتم إغلاق أي شهر بعد</div>`;
+
+  document.getElementById("pendingTxList").innerHTML = pending.length
+    ? pending.map(t => `<div class="tx-item">
+      <div class="tx-top"><strong>${esc(t.subCat || bucketLabel(t.bucket))}</strong><strong class="nums ${t.type==='deposit'?'':'style="color:var(--red)"'}">${fmtNum(t.amount)} د.إ</strong></div>
+      <div class="tx-sub">${esc(t.note)} • <span class="nums">${esc(t.date)}</span></div>
+      <span class="pill-tag tag-pending">بانتظار المراجعة</span>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn-ghost btn-sm" onclick="openEditModal(${t.id})">تعديل</button>
+        <button class="btn-green btn-sm" onclick="approveTx(${t.id})">اعتماد</button>
+        <button class="btn-red btn-sm" onclick="deleteTx(${t.id})">حذف</button>
+      </div>
+    </div>`).join("")
+    : `<div class="empty">لا توجد عمليات معلقة</div>`;
+
+  const q = (document.getElementById("searchTx").value || "").toLowerCase().trim();
+  const filtered = approved.filter(t => !q || (t.subCat || "").toLowerCase().includes(q) || (t.note || "").toLowerCase().includes(q));
+  document.getElementById("approvedTxList").innerHTML = filtered.length
+    ? filtered.map(t => `<div class="tx-item">
+      <div class="tx-top"><strong>${esc(t.subCat || bucketLabel(t.bucket))}</strong><strong class="nums" style="color:${t.type==='deposit'?'var(--green)':'var(--red)'}">${t.type==='deposit'?'+':'-'} ${fmtNum(t.amount)} د.إ</strong></div>
+      <div class="tx-sub">${esc(t.note)} • <span class="nums">${esc(t.date)}</span></div>
+      <span class="pill-tag ${t.type==='deposit'?'tag-deposit':'tag-expense'}">${t.type==='deposit'?'إيداع':'مصروف'}</span>
+    </div>`).join("")
+    : `<div class="empty">لا توجد عمليات معتمدة</div>`;
+
+  document.getElementById("setGoal").value = state.goal;
+  document.getElementById("setSalary").value = state.salary;
+  document.getElementById("setMonthlySave").value = state.monthlySave;
+  document.getElementById("setCommitments").value = state.commitments;
+  document.getElementById("setFuel").value = state.fuel;
+  document.getElementById("setOther").value = state.other;
+  document.getElementById("setCapFuel").value = state.capFuel;
+  document.getElementById("setCapOther").value = state.capOther;
+}
+
+/* URL ?sms= support & Service Worker */
+window.addEventListener("DOMContentLoaded", () => {
+  mountIcons();
+  initLockUI();
+  const params = new URLSearchParams(window.location.search);
+  const incomingSms = params.get("sms");
+  if(incomingSms){
+    switchTab("tx");
+    document.getElementById("smsInput").value = incomingSms;
+    analyzeSMS();
+    addFromSMS();
+  }
+  render();
+  if("serviceWorker" in navigator){
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  }
+});
+</script>
+</body>
+</html>
